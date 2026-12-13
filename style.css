@@ -585,3 +585,10 @@ button { font: inherit; cursor: pointer; }
   .hero h1 { font-size: 42px; }
   .benefits p { font-size: 8px; }
 }
+/*LSH Logo */
+.brand-logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
