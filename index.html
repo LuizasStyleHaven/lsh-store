@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop elegant bags, Stanley tumblers and fragrances at Luiza's Style Haven.">
+  <title>LSH | Luiza's Style Haven</title>
+
+  <link rel="icon" href="logo-lsh.png" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="topbar">STYLE • ELEGANCE • EVERYDAY LUXURY <span>Orders made easy on WhatsApp</span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Luiza's Style Haven home">
+      <span class="brand-mark">LSH</span>
+      <span class="brand-name">LUIZA'S <strong>STYLE HAVEN</strong></span>
+    </a>
+
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cart" href="#cart">My Bag <span id="cart-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO LSH</p>
+        <h1>Your style.<br><em>Your statement.</em></h1>
+        <p class="hero-copy">Discover beautiful bags, statement tumblers and fragrances for every moment.</p>
+        <a class="button button-gold" href="#shop">EXPLORE THE COLLECTION</a>
+        <p class="hero-note">A little elegance goes a long way.</p>
+      </div>
+      <div class="hero-image-wrap">
+        <img src="images/womens-bags-crossbody-pair.jpg" alt="Elegant patterned handbags in brown and beige">
+        <div class="hero-stamp">LUIZA'S<br><strong>STYLE HAVEN</strong></div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits" aria-label="Shopping benefits">
+      <div><span>✦</span><p>Curated styles</p></div>
+      <div><span>♡</span><p>For every occasion</p></div>
+      <div><span>☏</span><p>Easy WhatsApp ordering</p></div>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop section" id="shop">
+      <div class="section-heading">
+        <p class="eyebrow">THE LSH EDIT</p>
+        <h2>Shop our collections</h2>
+        <p>Find something you will love.</p>
+      </div>
+
+      <div class="filters" aria-label="Filter products">
+        <button type="button" class="filter-button active" data-filter="all">All products</button>
+        <button type="button" class="filter-button" data-filter="bags">Women's bags</button>
+        <button type="button" class="filter-button" data-filter="cups">Stanley cups</button>
+        <button type="button" class="filter-button" data-filter="women-perfume">Women's perfumes</button>
+        <button type="button" class="filter-button" data-filter="men-perfume">Men's perfumes</button>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+
+        <article class="product-card" data-category="bags">
+          <div class="product-photo"><img src="images/womens-bags-crossbody-pair.jpg" alt="Brown and beige patterned crossbody bags" loading="lazy"><span class="product-tag">BAGS</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S BAGS</p><h3>Patterned Crossbody Bags</h3><button type="button" class="add-button" data-add-to-cart="Patterned Crossbody Bags">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="bags">
+          <div class="product-photo"><img src="images/womens-bags-structured-pair.jpg" alt="Structured handbags in beige and tan" loading="lazy"><span class="product-tag">BAGS</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S BAGS</p><h3>Structured Handbags</h3><button type="button" class="add-button" data-add-to-cart="Structured Handbags">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="bags">
+          <div class="product-photo"><img src="images/womens-black-tote-bags.jpg" alt="Black everyday tote bags" loading="lazy"><span class="product-tag">BAGS</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S BAGS</p><h3>Classic Black Tote Bags</h3><button type="button" class="add-button" data-add-to-cart="Classic Black Tote Bags">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="bags">
+          <div class="product-photo"><img src="images/womens-tote-bags-colors.jpg" alt="Tote bags in cream, tan and lilac" loading="lazy"><span class="product-tag">BAGS</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S BAGS</p><h3>Colour Collection Tote Bags</h3><button type="button" class="add-button" data-add-to-cart="Colour Collection Tote Bags">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="bags">
+          <div class="product-photo"><img src="images/womens-pink-crossbody-bag.jpg" alt="Pink patterned crossbody handbag" loading="lazy"><span class="product-tag">BAGS</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S BAGS</p><h3>Pink Crossbody Bag</h3><button type="button" class="add-button" data-add-to-cart="Pink Crossbody Bag">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="cups">
+          <div class="product-photo"><img src="images/stanley-cups-color-collection.jpg" alt="Stanley-style tumblers in several colours" loading="lazy"><span class="product-tag">TUMBLERS</span></div>
+          <div class="product-info"><p class="product-category">STANLEY CUPS</p><h3>Stanley Cup Colour Collection</h3><button type="button" class="add-button" data-add-to-cart="Stanley Cup Colour Collection">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="women-perfume">
+          <div class="product-photo"><img src="images/mira-candy-womens-perfume.jpg" alt="Mira Candy women's fragrance" loading="lazy"><span class="product-tag">FRAGRANCE</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S PERFUMES</p><h3>Mira Candy</h3><button type="button" class="add-button" data-add-to-cart="Mira Candy Perfume">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="women-perfume">
+          <div class="product-photo"><img src="images/al-hamdra-perfume.jpg" alt="Al Hamdra fragrance bottle" loading="lazy"><span class="product-tag">FRAGRANCE</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S PERFUMES</p><h3>Al Hamdra</h3><button type="button" class="add-button" data-add-to-cart="Al Hamdra Perfume">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="women-perfume">
+          <div class="product-photo"><img src="images/taslim-caramel-ware-perfume.jpg" alt="Taslim Caramel Ware perfume" loading="lazy"><span class="product-tag">FRAGRANCE</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S PERFUMES</p><h3>Taslim Caramel Ware</h3><button type="button" class="add-button" data-add-to-cart="Taslim Caramel Ware Perfume">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="women-perfume">
+          <div class="product-photo"><img src="images/womens-perfume-collection.jpg" alt="Women's perfume collection" loading="lazy"><span class="product-tag">FRAGRANCE</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S PERFUMES</p><h3>Women's Fragrance Collection</h3><button type="button" class="add-button" data-add-to-cart="Women's Fragrance Collection">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="women-perfume">
+          <div class="product-photo"><img src="images/kira-pistachio-frost-perfume.jpg" alt="Kira Pistachio Frost perfume" loading="lazy"><span class="product-tag">FRAGRANCE</span></div>
+          <div class="product-info"><p class="product-category">WOMEN'S PERFUMES</p><h3>Kira Pistachio Frost</h3><button type="button" class="add-button" data-add-to-cart="Kira Pistachio Frost Perfume">Add to bag <span>＋</span></button></div>
+        </article>
+
+        <article class="product-card" data-category="men-perfume">
+          <div class="product-photo"><img src="images/mens-perfume-collection.jpg" alt="Men's perfume collection" loading="lazy"><span class="product-tag">FRAGRANCE</span></div>
+          <div class="product-info"><p class="product-category">MEN'S PERFUMES</p><h3>Men's Fragrance Collection</h3><button type="button" class="add-button" data-add-to-cart="Men's Fragrance Collection">Add to bag <span>＋</span></button></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Shopping bag -->
+    <section class="cart-section section" id="cart">
+      <div class="cart-panel">
+        <div class="cart-heading">
+          <div>
+            <p class="eyebrow">YOUR SELECTION</p>
+            <h2>Shopping bag</h2>
+          </div>
+          <span class="cart-icon">♧</span>
+        </div>
+        <p class="cart-help">Add your favourite items above. We will confirm availability and prices with you on WhatsApp.</p>
+        <div id="cart-items" class="cart-items"><p class="empty-cart">Your bag is empty. Start exploring our collections.</p></div>
+        <button type="button" class="button button-dark checkout-button" id="checkout-button">SEND ORDER VIA WHATSAPP</button>
+        <p class="cart-footnote">No online payment is taken on this website. Payment details are shared after we confirm your order.</p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about section" id="about">
+      <div class="about-mark">LSH</div>
+      <div class="about-copy">
+        <p class="eyebrow">A NOTE FROM LSH</p>
+        <h2>Style is in the details.</h2>
+        <p>Luiza's Style Haven brings together stylish bags, everyday tumblers and beautiful fragrances. We make it easy to discover your favourites and place your order directly with us.</p>
+        <a href="#shop" class="text-link">Discover the collections →</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contact">
+      <p class="eyebrow">WE'RE HERE TO HELP</p>
+      <h2>Let's talk style.</h2>
+      <p>Questions about a product, availability or delivery? Send us a message.</p>
+      <a class="button button-gold" href="https://wa.me/260974524328?text=Hello%20LSH!%20I%20have%20a%20question." target="_blank" rel="noopener">CHAT WITH LSH ON WHATSAPP</a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#home">LSH</a>
+    <p>Luiza's Style Haven</p>
+    <p class="copyright">© 2026 LSH. All rights reserved.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
