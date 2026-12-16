@@ -1,6 +1,6 @@
 // LSH - Luiza's Style Haven
 
-const whatsappNumber = "260974524328";
+const whatsappNumber = "260776982136";
 
 // Shopping cart
 let cart = [];
