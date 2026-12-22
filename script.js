@@ -5,17 +5,17 @@ const whatsappNumber = "260776982136";
 // Shopping cart
 let cart = [];
 
-// Open WhatsApp with a message
+// Open WhatsApp
 function openWhatsApp(message) {
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappLink =
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
   window.open(whatsappLink, "_blank");
 }
 
 // Add product to cart
 function addToCart(productName) {
-  const existingProduct = cart.find(function (item) {
-    return item.name === productName;
-  });
+  const existingProduct = cart.find(item => item.name === productName);
 
   if (existingProduct) {
     existingProduct.quantity++;
@@ -27,15 +27,16 @@ function addToCart(productName) {
   }
 
   updateCart();
+  showToast(`${productName} added to your bag!`);
 }
 
-// Remove product from cart
+// Remove product
 function removeFromCart(index) {
   cart.splice(index, 1);
   updateCart();
 }
 
-// Display cart items
+// Update shopping bag
 function updateCart() {
   const cartItems = document.getElementById("cart-items");
   const cartCount = document.getElementById("cart-count");
@@ -46,23 +47,24 @@ function updateCart() {
 
   let totalQuantity = 0;
 
-  cart.forEach(function (item, index) {
+  cart.forEach((item, index) => {
     totalQuantity += item.quantity;
 
     const cartItem = document.createElement("div");
     cartItem.className = "cart-item";
 
-    const nameSpan = document.createElement("span");
-    nameSpan.textContent = `${item.name} × ${item.quantity}`;
+    const name = document.createElement("span");
+    name.textContent = `${item.name} × ${item.quantity}`;
 
     const removeButton = document.createElement("button");
-    removeButton.textContent = "Remove";
     removeButton.type = "button";
-    removeButton.addEventListener("click", function () {
+    removeButton.textContent = "Remove";
+
+    removeButton.addEventListener("click", () => {
       removeFromCart(index);
     });
 
-    cartItem.appendChild(nameSpan);
+    cartItem.appendChild(name);
     cartItem.appendChild(removeButton);
     cartItems.appendChild(cartItem);
   });
@@ -70,18 +72,35 @@ function updateCart() {
   cartCount.textContent = totalQuantity;
 
   if (cart.length === 0) {
-    cartItems.textContent = "Your cart is empty.";
+    cartItems.innerHTML =
+      '<p class="empty-cart">Your bag is empty. Start exploring our collections.</p>';
   }
 }
 
-// Add to Cart buttons
-document.querySelectorAll(".add-to-cart-button").forEach(function (button) {
-  button.addEventListener("click", function () {
-    const productName = button.dataset.product;
+// Notification
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  if (!toast) {
+    alert(message);
+    return;
+  }
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+// Add to bag buttons
+document.querySelectorAll(".add-button").forEach(button => {
+  button.addEventListener("click", () => {
+    const productName = button.dataset.addToCart;
 
     if (productName) {
       addToCart(productName);
-      alert(`${productName} added to your cart!`);
     }
   });
 });
@@ -90,36 +109,24 @@ document.querySelectorAll(".add-to-cart-button").forEach(function (button) {
 const checkoutButton = document.getElementById("checkout-button");
 
 if (checkoutButton) {
-  checkoutButton.addEventListener("click", function () {
+  checkoutButton.addEventListener("click", () => {
     if (cart.length === 0) {
-      alert("Your cart is empty. Please add a product first.");
+      alert("Your shopping bag is empty!");
       return;
     }
 
     let message = "Hello LSH! I would like to place an order:\n\n";
 
-    cart.forEach(function (item) {
+    cart.forEach(item => {
       message += `- ${item.name} x ${item.quantity}\n`;
     });
 
-    message += "\nPlease confirm product availability and share the prices and Mobile Money payment instructions. Thank you!";
+    message +=
+      "\nPlease confirm availability and share the prices and Mobile Money payment instructions. Thank you!";
 
     openWhatsApp(message);
   });
 }
 
-// Quick WhatsApp enquiries
-document.querySelectorAll(".order-button").forEach(function (button) {
-  button.addEventListener("click", function () {
-    const product = button.dataset.product;
-
-    if (!product) return;
-
-    const message = `Hello LSH! I am interested in: ${product}. Please provide more information, availability and the price.`;
-
-    openWhatsApp(message);
-  });
-});
-
-// Initialize cart
+// Initialize
 updateCart();
